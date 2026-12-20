@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Reports | FindIt.AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="matches">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>FindIt.<span class="gradient-text">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <li><a href="matches.html" aria-current="page">Search Items</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="notifications.html">Alerts</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" popovertarget="header-notifications-popover" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="header-notif-count" class="notif-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="header-profile-popover" aria-label="Profile menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" />
+          </svg>
+          <span>Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="header-notifications-popover" class="header-popover" popover="auto" aria-label="Recent notifications">
+    <div class="popover-header"><strong>Notifications</strong><a href="notifications.html">View all</a></div>
+    <ul id="header-notif-list" class="popover-list"></ul>
+  </div>
+  <div id="header-profile-popover" class="header-popover" popover="auto" aria-label="Account menu">
+    <div class="popover-header"><div><strong id="header-profile-name">Not signed in</strong><div id="header-profile-meta" class="muted" style="font-size: 0.78rem;"></div></div></div>
+    <ul class="popover-list">
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="dashboard.html">My Dashboard</a></li>
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="login.html">Sign In</a></li>
+      <li><button id="header-signout-btn" class="btn btn-danger btn-sm" style="inline-size: 100%;" type="button" hidden>Sign Out</button></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header row-between">
+      <div>
+        <span class="eyebrow">Public Lost &amp; Found Search</span>
+        <h1 style="margin-block-start: 0.5rem;">Search <span class="gradient-text">Public Reports</span></h1>
+        <p class="page-subtitle">Query active public summaries in Cloud Firestore. Private ownership clues, owner UIDs, and exact room/address details are always redacted.</p>
+      </div>
+      <a class="btn btn-primary" href="report-lost.html">+ Report Lost Item</a>
+    </section>
+
+    <div id="backend-status-banner" class="status-banner" role="status" aria-live="polite">
+      <span id="backend-status-text">Checking FastAPI backend connection...</span>
+    </div>
+
+    <div id="search-error-banner" class="status-banner" data-state="error" role="alert" hidden></div>
+
+    <section id="ai-matches-section" class="glass-card stack" style="margin-block-end: 1.5rem;" aria-labelledby="ai-matches-heading">
+      <div class="row-between">
+        <div>
+          <span class="eyebrow">Stage 5 AI Smart Matching</span>
+          <h2 id="ai-matches-heading" style="margin: 0.25rem 0;">Potential AI <span class="gradient-text">Smart Matches</span></h2>
+          <p class="muted" style="margin: 0;">Heuristic similarity suggestions across text, category, approximate location, UTC time, and optional authorized images. AI never approves claims or marks items recovered.</p>
+        </div>
+        <div class="actions-row">
+          <label for="ai-matches-status-filter" class="visually-hidden">Filter matches by review status</label>
+          <select id="ai-matches-status-filter" name="ai_review_status">
+            <option value="all">All Suggestions</option>
+            <option value="pending">Pending Review</option>
+            <option value="relevant">Marked Relevant</option>
+            <option value="dismissed">Dismissed</option>
+          </select>
+          <button id="ai-matches-refresh-btn" type="button" class="btn btn-primary btn-sm">Refresh AI Matches</button>
+        </div>
+      </div>
+
+      <div id="ai-matches-provider-status" class="status-banner" role="status" aria-live="polite">
+        Loading AI matching engine status...
+      </div>
+
+      <div id="ai-matches-error-banner" class="status-banner" data-state="error" role="alert" hidden></div>
+
+      <div id="ai-matches-grid" class="grid" aria-label="AI match suggestions"></div>
+
+      <div class="actions-row" style="justify-content: center;">
+        <button id="ai-matches-load-more-btn" type="button" class="btn btn-secondary btn-sm" hidden>Load More AI Matches</button>
+      </div>
+
+      <div id="ai-matches-empty" class="empty-state" hidden>
+        <h3>No AI match suggestions yet</h3>
+        <p class="muted">Submit a public lost or found report and click Refresh AI Matches to evaluate candidate pairs.</p>
+      </div>
+    </section>
+
+    <section class="glass-card" style="margin-block-end: 1.5rem;" aria-label="Search public reports">
+      <search>
+        <form id="matches-filter-form" class="grid" style="align-items: end;">
+          <div class="form-group" style="margin: 0;">
+            <label for="search-report-type">Report type</label>
+            <select id="search-report-type" name="report_type">
+              <option value="found">Found Items</option>
+              <option value="lost">Lost Items</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="match-search">Keyword (indexed tokens)</label>
+            <input type="search" id="match-search" name="q" placeholder="e.g., dell, headphones, wallet..." autocorrect="off" spellcheck="false">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="match-category">Category</label>
+            <select id="match-category" name="category">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="wallet_id">Wallet or ID</option>
+              <option value="keys">Keys</option>
+              <option value="bag">Bag or Backpack</option>
+              <option value="jewelry">Jewelry or Watch</option>
+              <option value="documents">Documents</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="search-status">Status</label>
+            <select id="search-status" name="status">
+              <option value="active">Active</option>
+              <option value="recovered">Recovered</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="search-location">Location area</label>
+            <input type="text" id="search-location" name="location_query" placeholder="e.g., Library, Cafe...">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="search-date-from">From date</label>
+            <input type="date" id="search-date-from" name="date_from">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="search-date-to">To date</label>
+            <input type="date" id="search-date-to" name="date_to">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label for="search-sort-order">Sort order</label>
+            <select id="search-sort-order" name="sort_order">
+              <option value="desc">Newest first</option>
+              <option value="asc">Oldest first</option>
+            </select>
+          </div>
+        </form>
+      </search>
+      <p class="field-hint" style="margin-block: 0.85rem 0;">
+        Note: Cloud Firestore search uses indexed category, status, date, and bounded keyword tokens rather than arbitrary full-text substring matching across all documents.
+      </p>
+    </section>
+
+    <section id="matches-grid" class="grid" aria-label="Search results"></section>
+
+    <div class="actions-row" style="margin-block-start: 1.25rem; justify-content: center;">
+      <button id="search-load-more-btn" type="button" class="btn btn-secondary" hidden>Load Next Page</button>
+    </div>
+
+    <div id="matches-empty-state" class="empty-state" hidden>
+      <h2>No matching public reports found</h2>
+      <p class="muted">Adjust your keyword, category, status, location, or date filters.</p>
+      <button id="matches-reset-btn" type="button" class="btn btn-secondary">Reset Filters</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FindIt.AI — Public Search</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="report-lost.html">Report Lost</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

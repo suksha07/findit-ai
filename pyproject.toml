@@ -1,0 +1,11 @@
+[project]
+name = "findit-ai"
+version = "0.1.0"
+description = "FindIt.AI - AI Powered Lost & Found and Ownership Verification Platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"

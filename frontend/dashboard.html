@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | FindIt.AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>FindIt.<span class="gradient-text">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <li><a href="matches.html">Search Items</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="notifications.html">Alerts</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" popovertarget="header-notifications-popover" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="header-notif-count" class="notif-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="header-profile-popover" aria-label="Profile menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" />
+          </svg>
+          <span>Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="header-notifications-popover" class="header-popover" popover="auto" aria-label="Recent notifications">
+    <div class="popover-header"><strong>Notifications</strong><a href="notifications.html">View all</a></div>
+    <ul id="header-notif-list" class="popover-list"></ul>
+  </div>
+  <div id="header-profile-popover" class="header-popover" popover="auto" aria-label="Account menu">
+    <div class="popover-header"><div><strong id="header-profile-name">Not signed in</strong><div id="header-profile-meta" class="muted" style="font-size: 0.78rem;"></div></div></div>
+    <ul class="popover-list">
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="login.html">Sign In</a></li>
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="register.html">Create Account</a></li>
+      <li><button id="header-signout-btn" class="btn btn-danger btn-sm" style="inline-size: 100%;" type="button" hidden>Sign Out</button></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header row-between">
+      <div>
+        <span id="dashboard-role-badge" class="badge">Checking session...</span>
+        <h1 id="dashboard-welcome" style="margin-block-start: 0.5rem;">My Dashboard</h1>
+        <p class="page-subtitle">Manage your lost and found reports, update lifecycle statuses, and track recoveries.</p>
+      </div>
+      <div class="actions-row">
+        <a class="btn btn-primary" href="report-lost.html">+ Report Lost</a>
+        <a class="btn btn-secondary" href="report-found.html">+ Report Found</a>
+        <button id="dashboard-refresh-btn" class="btn btn-secondary btn-sm" type="button">Refresh Reports</button>
+      </div>
+    </section>
+
+    <div id="backend-status-banner" class="status-banner" role="status" aria-live="polite">
+      <span id="backend-status-text">Checking FastAPI backend connection...</span>
+    </div>
+
+    <div id="verify-email-banner" class="status-banner" data-state="warn" role="status" hidden>
+      <span>Your email address is not verified yet. Verify your email before creating or editing reports.</span>
+      <button id="resend-verification-btn" type="button" class="btn btn-secondary btn-sm">Resend Verification Email</button>
+    </div>
+
+    <div id="dashboard-error-banner" class="status-banner" data-state="error" role="alert" hidden></div>
+
+    <section class="grid" aria-label="Report summary counts">
+      <article class="glass-card interactive">
+        <span class="muted">My Lost Reports</span>
+        <div id="stat-lost-count" class="stat-value gradient-text">—</div>
+        <a href="report-lost.html">Report lost item</a>
+      </article>
+      <article class="glass-card interactive">
+        <span class="muted">My Found Reports</span>
+        <div id="stat-found-count" class="stat-value gradient-text">—</div>
+        <a href="report-found.html">Report found item</a>
+      </article>
+      <article class="glass-card interactive">
+        <span class="muted">Active Reports</span>
+        <div id="stat-active-count" class="stat-value gradient-text">—</div>
+        <a href="matches.html">Search public items</a>
+      </article>
+      <article class="glass-card interactive">
+        <span class="muted">Recovered / Closed</span>
+        <div id="stat-recovered-count" class="stat-value gradient-text">—</div>
+        <span class="soft">Completed lifecycle</span>
+      </article>
+    </section>
+
+    <section class="section-block" aria-labelledby="activity-heading">
+      <div class="row-between section-heading">
+        <div>
+          <h2 id="activity-heading">My Lost &amp; Found Reports</h2>
+          <p class="muted">Live records returned from Cloud Firestore via <code>/api/v1/items/mine</code>.</p>
+        </div>
+        <div class="actions-row">
+          <label for="dashboard-type-filter" class="visually-hidden">Filter by report type</label>
+          <select id="dashboard-type-filter">
+            <option value="all">Lost &amp; Found</option>
+            <option value="lost">Lost Only</option>
+            <option value="found">Found Only</option>
+          </select>
+          <label for="dashboard-status-filter" class="visually-hidden">Filter by status</label>
+          <select id="dashboard-status-filter">
+            <option value="all">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="recovered">Recovered</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dashboard-activity-list" class="grid"></div>
+
+      <div class="actions-row" style="margin-block-start: 1rem;">
+        <button id="dashboard-load-more-lost" type="button" class="btn btn-secondary btn-sm" hidden>Load More Lost Reports</button>
+        <button id="dashboard-load-more-found" type="button" class="btn btn-secondary btn-sm" hidden>Load More Found Reports</button>
+      </div>
+
+      <div id="dashboard-empty-state" class="empty-state" hidden>
+        <h3>No reports found</h3>
+        <p class="muted">Submit a lost or found report or adjust your status filter.</p>
+        <div class="actions-row" style="justify-content: center;">
+          <a class="btn btn-primary" href="report-lost.html">Report Lost Item</a>
+          <button id="dashboard-reset-filters" type="button" class="btn btn-secondary">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block grid-2" aria-label="Recovery handoffs and connected Google/n8n services">
+      <article class="glass-card stack">
+        <div class="row-between">
+          <h2 style="margin: 0; font-size: 1.15rem;">Active Recovery Handoffs</h2>
+          <a href="verification.html#recovery-tracking-section" class="btn btn-secondary btn-sm">Manage All</a>
+        </div>
+        <div id="dashboard-recovery-list" class="stack"></div>
+      </article>
+      <article class="glass-card stack">
+        <h2 style="margin: 0; font-size: 1.15rem;">Connected Services &amp; Automation</h2>
+        <div id="dashboard-services-list" class="stack"></div>
+      </article>
+    </section>
+
+    <dialog id="edit-report-dialog" closedby="any" aria-labelledby="edit-dialog-title">
+      <h1 id="edit-dialog-title" style="margin-block-start: 0; font-size: 1.35rem;">Edit Report</h1>
+      <form id="edit-report-form" class="stack">
+        <input type="hidden" id="edit-report-type">
+        <input type="hidden" id="edit-report-id">
+        <div class="form-group" style="margin: 0;">
+          <label for="edit-item-name">Item name</label>
+          <input type="text" id="edit-item-name" minlength="2" maxlength="100" required>
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label for="edit-description">Description</label>
+          <textarea id="edit-description" minlength="10" maxlength="1000" required></textarea>
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label for="edit-location">Location</label>
+          <input type="text" id="edit-location" minlength="2" maxlength="200" required>
+        </div>
+        <div class="actions-row" style="justify-content: flex-end;">
+          <button type="button" id="edit-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delete-confirm-dialog" closedby="any" aria-labelledby="delete-dialog-title">
+      <h1 id="delete-dialog-title" style="margin-block-start: 0; font-size: 1.35rem;">Delete this report?</h1>
+      <p id="delete-dialog-desc" class="soft">This permanently removes the report and any attached private photograph from Cloud Firestore &amp; Storage.</p>
+      <form id="delete-confirm-form" method="dialog" class="actions-row" style="justify-content: flex-end;">
+        <button type="button" id="delete-cancel-btn" class="btn btn-secondary" autofocus>Cancel</button>
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FindIt.AI — User Dashboard</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="matches.html">Search Items</a>
+        <a href="notifications.html">Alerts</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

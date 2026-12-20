@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | FindIt.AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>FindIt.<span class="gradient-text">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html">Report Found</a></li>
+          <li><a href="matches.html">Search Items</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="notifications.html">Alerts</a></li>
+          <li><a href="admin.html" aria-current="page">Admin</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" popovertarget="header-notifications-popover" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="header-notif-count" class="notif-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="header-profile-popover" aria-label="Profile menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" />
+          </svg>
+          <span>Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="header-notifications-popover" class="header-popover" popover="auto" aria-label="Recent notifications">
+    <div class="popover-header"><strong>Notifications</strong><a href="notifications.html">View all</a></div>
+    <ul id="header-notif-list" class="popover-list"></ul>
+  </div>
+  <div id="header-profile-popover" class="header-popover" popover="auto" aria-label="Account menu">
+    <div class="popover-header"><div><strong id="header-profile-name">Not signed in</strong><div id="header-profile-meta" class="muted" style="font-size: 0.78rem;"></div></div></div>
+    <ul class="popover-list">
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="dashboard.html">My Dashboard</a></li>
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="login.html">Sign In</a></li>
+      <li><button id="header-signout-btn" class="btn btn-danger btn-sm" style="inline-size: 100%;" type="button" hidden>Sign Out</button></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header row-between">
+      <div>
+        <span class="eyebrow">Admin Only • Server RBAC Enforced</span>
+        <h1 style="margin-block-start: 0.5rem;">Admin <span class="gradient-text">Moderation Console</span></h1>
+        <p class="page-subtitle">Moderate lost and found reports, review claims, inspect security alerts, and view backend diagnostics.</p>
+      </div>
+      <button id="refresh-health-btn" type="button" class="btn btn-secondary">Refresh Diagnostics</button>
+    </section>
+
+    <div id="backend-status-banner" class="status-banner" role="status" aria-live="polite">
+      <span id="backend-status-text">Checking FastAPI backend connection...</span>
+    </div>
+
+    <div id="admin-error-banner" class="status-banner" data-state="error" role="alert" hidden></div>
+
+    <div id="admin-protected-content" hidden>
+      <section class="grid" aria-label="Admin statistics">
+        <article class="glass-card">
+          <span class="muted">Registered Users</span>
+          <div id="admin-stat-users" class="stat-value gradient-text">—</div>
+          <span class="soft">From <code>/api/v1/admin/users</code></span>
+        </article>
+        <article class="glass-card">
+          <span class="muted">Total Reports</span>
+          <div id="admin-stat-reports" class="stat-value gradient-text">—</div>
+          <span class="soft">Lost + Found</span>
+        </article>
+        <article class="glass-card">
+          <span class="muted">Security Alerts</span>
+          <div id="admin-stat-alerts" class="stat-value gradient-text">—</div>
+          <span class="soft">Open fraud/login alerts</span>
+        </article>
+        <article class="glass-card">
+          <span class="muted">Claims Queue</span>
+          <div id="admin-stat-claims" class="stat-value gradient-text">—</div>
+          <span class="soft">Submitted ownership claims</span>
+        </article>
+      </section>
+
+      <section class="section-block glass-card stack" aria-labelledby="report-mgmt-heading">
+        <div class="row-between">
+          <div>
+            <h2 id="report-mgmt-heading" style="margin: 0 0 0.25rem;">Report Moderation</h2>
+            <p class="muted" style="margin: 0;">Approve, flag suspicious, or reject reports via <code>/api/v1/admin/reports/{type}/{id}/decision</code>.</p>
+          </div>
+          <button id="admin-reload-btn" type="button" class="btn btn-secondary btn-sm">Reload Data</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Report ID</th>
+                <th>Type</th>
+                <th>Item Name</th>
+                <th>Status</th>
+                <th>Visibility</th>
+                <th>Moderation</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reports-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-reports-empty" class="empty-state" hidden>
+          <h3>No reports returned</h3>
+        </div>
+      </section>
+
+      <section class="section-block glass-card stack" aria-labelledby="claims-mgmt-heading">
+        <div class="row-between">
+          <div>
+            <h2 id="claims-mgmt-heading" style="margin: 0 0 0.25rem;">Claims Queue &amp; FraudShield Risk</h2>
+            <p class="muted" style="margin: 0;">Review pending, needs-info, and under-review claims with explainable risk levels. Decisions never auto-recover reports.</p>
+          </div>
+          <div class="actions-row">
+            <label for="admin-claims-status-filter" class="visually-hidden">Filter admin claims by status</label>
+            <select id="admin-claims-status-filter">
+              <option value="all">All Claims</option>
+              <option value="pending">Pending</option>
+              <option value="needs_more_information">Needs More Info</option>
+              <option value="under_review">Under Review</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="withdrawn">Withdrawn</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Claim ID</th>
+                <th>Reports (Found / Lost)</th>
+                <th>Status</th>
+                <th>FraudShield Risk</th>
+                <th>Attempts</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-claims-tbody"></tbody>
+          </table>
+        </div>
+        <div id="admin-empty-state" class="empty-state" hidden>
+          <h3>No claims submitted yet</h3>
+        </div>
+      </section>
+
+      <section class="section-block glass-card stack" aria-labelledby="alerts-mgmt-heading">
+        <div>
+          <h2 id="alerts-mgmt-heading" style="margin: 0 0 0.25rem;">FraudShield Security Alerts</h2>
+          <p class="muted" style="margin: 0;">Explainable alerts from <code>/api/v1/admin/security-alerts</code> requiring human admin review.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Alert Type</th>
+                <th>Severity</th>
+                <th>Explanation / Summary</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-alerts-tbody"></tbody>
+          </table>
+        </div>
+        <div id="admin-alerts-empty" class="empty-state" hidden>
+          <h3>No security alerts flagged</h3>
+        </div>
+      </section>
+    </div>
+
+    <section class="section-block glass-card stack" aria-labelledby="admin-integrations-title">
+      <div>
+        <h2 id="admin-integrations-title" style="margin: 0 0 0.25rem;">Live FastAPI Integration Status</h2>
+        <p class="muted" style="margin: 0;">Real telemetry from <code id="health-endpoint-label">/api/v1/health</code></p>
+      </div>
+      <ul id="integration-status-list" class="integration-list"></ul>
+      <pre id="health-json-output" class="code-panel" role="region" aria-label="Health endpoint JSON diagnostics" tabindex="0">Loading...</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FindIt.AI — Admin Moderation</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="matches.html">Search Items</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

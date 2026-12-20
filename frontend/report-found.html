@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Found Item | FindIt.AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="report-found">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>FindIt.<span class="gradient-text">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="report-lost.html">Report Lost</a></li>
+          <li><a href="report-found.html" aria-current="page">Report Found</a></li>
+          <li><a href="matches.html">Search Items</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li><a href="notifications.html">Alerts</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" popovertarget="header-notifications-popover" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="header-notif-count" class="notif-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="header-profile-popover" aria-label="Profile menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" />
+          </svg>
+          <span>Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="header-notifications-popover" class="header-popover" popover="auto" aria-label="Recent notifications">
+    <div class="popover-header"><strong>Notifications</strong><a href="notifications.html">View all</a></div>
+    <ul id="header-notif-list" class="popover-list"></ul>
+  </div>
+  <div id="header-profile-popover" class="header-popover" popover="auto" aria-label="Account menu">
+    <div class="popover-header"><div><strong id="header-profile-name">Not signed in</strong><div id="header-profile-meta" class="muted" style="font-size: 0.78rem;"></div></div></div>
+    <ul class="popover-list">
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="dashboard.html">My Dashboard</a></li>
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="login.html">Sign In</a></li>
+      <li><button id="header-signout-btn" class="btn btn-danger btn-sm" style="inline-size: 100%;" type="button" hidden>Sign Out</button></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header">
+      <span class="eyebrow">Found Item Intake</span>
+      <h1>Report a <span class="gradient-text">Found Item</span></h1>
+      <p class="page-subtitle">Log a found item securely in Cloud Firestore. Private identifying clues remain hidden from public search.</p>
+    </section>
+
+    <div id="backend-status-banner" class="status-banner" role="status" aria-live="polite">
+      <span id="backend-status-text">Checking FastAPI backend connection...</span>
+    </div>
+
+    <div id="report-error-banner" class="status-banner" data-state="error" role="alert" hidden></div>
+
+    <section class="glass-card form-card">
+      <form id="report-found-form" method="post" action="/api/v1/items/found" enctype="multipart/form-data" novalidate>
+        <div class="form-group">
+          <label for="found-title">Item name</label>
+          <input type="text" id="found-title" name="item_name" minlength="2" maxlength="100" required>
+        </div>
+
+        <div class="form-group">
+          <label for="found-category">Category</label>
+          <select id="found-category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="electronics">Electronics</option>
+            <option value="wallet_id">Wallet or ID</option>
+            <option value="keys">Keys</option>
+            <option value="bag">Bag or Backpack</option>
+            <option value="jewelry">Jewelry or Watch</option>
+            <option value="documents">Documents</option>
+            <option value="accessories">Accessories</option>
+            <option value="clothing">Clothing</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="found-image">Item photo upload (optional — JPEG, PNG, or WEBP up to 5 MB)</label>
+          <div class="upload-zone" data-image-uploader>
+            <input type="file" id="found-image" name="image" accept="image/png,image/jpeg,image/webp" aria-describedby="found-upload-hint found-upload-error">
+            <p id="found-upload-hint" class="muted" style="margin: 0.5rem 0 0;">Drag &amp; drop a JPEG, PNG, or WEBP image (max 5 MB). Uploaded privately via Firebase Storage when submitted.</p>
+            <div id="found-upload-error" class="field-error" data-upload-error role="alert"></div>
+            <div class="upload-preview" data-upload-preview></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="row-between">
+            <label for="found-description">General description (10–1000 characters)</label>
+            <button id="found-ai-assist-btn" type="button" class="btn btn-secondary btn-sm">Improve with AI</button>
+          </div>
+          <textarea id="found-description" name="description" minlength="10" maxlength="1000" required></textarea>
+          <div id="found-ai-assist-panel" class="ai-assist-box" hidden style="margin-block-start: 0.65rem;">
+            <div class="row-between">
+              <strong>AI Description Assistant</strong>
+              <span id="found-ai-provider-badge" class="badge" data-state="warn">Checking AI...</span>
+            </div>
+            <p id="found-ai-suggestion-text" class="soft" style="margin: 0;"></p>
+            <div id="found-ai-attributes" class="muted" style="font-size: 0.84rem;"></div>
+            <p id="found-ai-disclaimer" class="muted" style="margin: 0; font-size: 0.78rem;"></p>
+            <div class="actions-row">
+              <button id="found-ai-apply-btn" type="button" class="btn btn-primary btn-sm">Apply Suggestion</button>
+              <button id="found-ai-dismiss-btn" type="button" class="btn btn-secondary btn-sm">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label for="found-datetime">Found date and time</label>
+            <input type="datetime-local" id="found-datetime" name="event_datetime" required>
+          </div>
+          <div class="form-group">
+            <label for="found-timezone">Event timezone</label>
+            <select id="found-timezone" name="event_timezone" required>
+              <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="found-location">Approximate location found</label>
+          <input type="text" id="found-location" name="location" list="found-location-hints" minlength="2" maxlength="200" aria-describedby="found-loc-hint" required>
+          <span id="found-loc-hint" class="field-hint">Exact room, desk, or house numbers are masked automatically in public search responses.</span>
+          <div id="found-location-suggestions" class="zone-chip-row" style="margin-block-start: 0.45rem;" aria-live="polite"></div>
+          <datalist id="found-location-hints">
+            <option value="Central Library">
+            <option value="Metro Station Kiosk">
+            <option value="Innovation Hub">
+            <option value="Campus Security Desk">
+          </datalist>
+          <div class="map-picker-box" style="margin-block-start: 0.65rem;">
+            <div class="row-between">
+              <label class="checkbox-row" for="found-map-consent">
+                <input type="checkbox" id="found-map-consent" name="location_consent">
+                <span>Save optional approximate map coordinates (requires your consent)</span>
+              </label>
+              <span id="found-map-status" class="muted" style="font-size: 0.8rem;">Loading map settings...</span>
+            </div>
+            <div id="found-map-canvas"></div>
+            <span id="found-map-coords" class="field-hint">Optional: grant consent above to store approximate coordinates.</span>
+            <input type="hidden" id="found-lat" name="latitude">
+            <input type="hidden" id="found-lng" name="longitude">
+            <input type="hidden" id="found-place-label" name="map_place_label">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="found-visibility">Visibility</label>
+          <select id="found-visibility" name="visibility" required>
+            <option value="public_summary">Public Summary (searchable without private details)</option>
+            <option value="private">Private (visible only to you and Admins)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="found-private">Private identifying details (withheld from public view)</label>
+          <textarea id="found-private" name="private_details" minlength="5" maxlength="1000" aria-describedby="found-private-hint" required></textarea>
+          <span id="found-private-hint" class="field-hint">Stored privately in Cloud Firestore to verify real owners; never exposed publicly.</span>
+        </div>
+
+        <div id="report-submit-status" class="status-banner" data-state="ok" role="status" aria-live="polite" hidden>
+          <span id="report-submit-text">Found report created!</span>
+          <a id="report-detail-link" class="btn btn-secondary btn-sm" href="dashboard.html">View on Dashboard</a>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Submit Found Report</button>
+          <a class="btn btn-secondary" href="dashboard.html">Back to Dashboard</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FindIt.AI — Found Item Intake</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

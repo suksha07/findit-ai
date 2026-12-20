@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+  <defs>
+    <linearGradient id="findit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333ea" />
+      <stop offset="45%" stop-color="#ec4899" />
+      <stop offset="80%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="12" fill="url(#findit-grad)" />
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#0d091a" fill-opacity="0.72" />
+  <circle cx="19.5" cy="19.5" r="8.5" fill="none" stroke="url(#findit-grad)" stroke-width="3" />
+  <path d="M26 26l7.5 7.5" stroke="url(#findit-grad)" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="19.5" cy="19.5" r="3" fill="#facc15" />
+</svg>

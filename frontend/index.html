@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt.AI — Lost something? Let AI find it. Verify it. Recover it.</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="landing">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header site-header--pill">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="FindIt.AI Home">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">FindIt.AI</span>
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="matches.html">Search Items</a></li>
+          <li><a href="verification.html">Verification</a></li>
+          <li hidden><a href="dashboard.html">Dashboard</a></li>
+          <li hidden><a href="report-lost.html">Report Lost</a></li>
+          <li hidden><a href="report-found.html">Report Found</a></li>
+          <li hidden><a href="notifications.html">Alerts</a></li>
+          <li hidden><a href="admin.html">Admin</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li hidden><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+      <div class="header-anchor-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="header-utilities">
+        <a class="cloud-signup-btn" href="register.html" aria-label="Sign up for FindIt.AI">
+          <svg class="cloud-signup-bg" viewBox="0 0 160 72" aria-hidden="true">
+            <path d="M26 52 C10 52 4 40 12 28 C8 16 22 6 38 12 C48 3 72 3 84 12 C98 4 122 6 130 18 C148 18 156 32 146 44 C150 56 136 64 120 58 C108 66 86 66 74 58 C60 66 38 64 26 52 Z" fill="#C9A7FF" stroke="#17131F" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <span class="cloud-signup-label">SIGN UP</span>
+          <svg class="doodle-cursor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 2 L19 11 L12 13 L15 21 L12 22 L9 14 L4 18 Z" fill="#17131F" stroke="#FFFFFF" stroke-width="1.5"/>
+          </svg>
+        </a>
+        <button class="icon-btn" type="button" popovertarget="header-notif-popover" aria-label="Notifications">
+          <span aria-hidden="true">🔔</span>
+          <span id="header-notif-count" class="notif-badge" hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="header-profile-popover" aria-label="Account menu">
+          <span aria-hidden="true">👤</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="header-notif-popover" class="header-popover" popover="auto" aria-label="Recent notifications">
+    <div class="popover-header">
+      <strong>Notifications</strong>
+      <a class="btn btn-secondary btn-sm" href="notifications.html">View All</a>
+    </div>
+    <ul id="header-notif-list" class="popover-list"></ul>
+  </div>
+
+  <div id="header-profile-popover" class="header-popover" popover="auto" aria-label="Account menu">
+    <div class="popover-header">
+      <div>
+        <strong id="header-profile-name">Not signed in</strong>
+        <div id="header-profile-meta" class="muted" style="font-size: 0.78rem;"></div>
+      </div>
+    </div>
+    <ul class="popover-list">
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="dashboard.html">My Dashboard</a></li>
+      <li><a class="btn btn-secondary btn-sm" style="inline-size: 100%;" href="login.html">Sign In</a></li>
+      <li><button id="header-signout-btn" class="btn btn-danger btn-sm" style="inline-size: 100%;" type="button" hidden>Sign Out</button></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="page-main claud-main">
+    <!-- Claud-inspired Hero Section -->
+    <section class="claud-hero" aria-labelledby="hero-heading">
+      <!-- Curved hand-drawn connecting lines -->
+      <svg class="hero-connector-lines" viewBox="0 0 1200 520" fill="none" aria-hidden="true">
+        <path d="M90 380 C 260 120, 420 460, 600 240 C 780 40, 960 400, 1110 180" stroke="#17131F" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+        <path d="M220 470 C 440 500, 760 490, 980 420" stroke="#17131F" stroke-width="2" opacity="0.35"/>
+      </svg>
+
+      <!-- Floating Doodle Objects -->
+      <div class="floating-doodles" aria-hidden="true">
+        <!-- Star -->
+        <svg class="doodle-item doodle-star-1" viewBox="0 0 40 40" width="32" height="32">
+          <path d="M20 2 L24 14 L37 14 L27 22 L30 35 L20 27 L10 35 L13 22 L3 14 L16 14 Z" fill="#FFE66D" stroke="#17131F" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <!-- Headphones -->
+        <svg class="doodle-item doodle-headphones" viewBox="0 0 64 64" width="52" height="52">
+          <path d="M14 34 C14 18 50 18 50 34" fill="none" stroke="#17131F" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="8" y="32" width="12" height="20" rx="6" fill="#D8ECFF" stroke="#17131F" stroke-width="3"/>
+          <rect x="44" y="32" width="12" height="20" rx="6" fill="#D8ECFF" stroke="#17131F" stroke-width="3"/>
+        </svg>
+        <!-- Location Pin -->
+        <svg class="doodle-item doodle-pin" viewBox="0 0 48 56" width="40" height="46">
+          <path d="M24 4 C13 4 5 13 5 23 C5 37 24 52 24 52 C24 52 43 37 43 23 C43 13 35 4 24 4 Z" fill="#FFD9E7" stroke="#17131F" stroke-width="3"/>
+          <circle cx="24" cy="22" r="7" fill="#FFFFFF" stroke="#17131F" stroke-width="2.5"/>
+        </svg>
+        <!-- Keys -->
+        <svg class="doodle-item doodle-keys" viewBox="0 0 64 64" width="48" height="48">
+          <circle cx="20" cy="24" r="10" fill="#FFE66D" stroke="#17131F" stroke-width="3"/>
+          <circle cx="20" cy="24" r="3" fill="#17131F"/>
+          <path d="M29 28 L52 46 M44 40 L49 34 M49 44 L54 38" stroke="#17131F" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <!-- Smartphone -->
+        <svg class="doodle-item doodle-phone" viewBox="0 0 48 64" width="40" height="52">
+          <rect x="8" y="4" width="32" height="56" rx="7" fill="#FFFFFF" stroke="#17131F" stroke-width="3"/>
+          <rect x="13" y="11" width="22" height="36" rx="3" fill="#D9B8FF" stroke="#17131F" stroke-width="2"/>
+          <circle cx="24" cy="53" r="2.5" fill="#17131F"/>
+        </svg>
+      </div>
+
+      <div class="hero-title-wrap">
+        <span class="eyebrow-pill">Lost something? Let AI find it. Verify it. Recover it.</span>
+        <h1 id="hero-heading" class="claud-hero-title">
+          LOST SOMETHING?<br>
+          LET AI HELP YOU FIND IT!
+        </h1>
+      </div>
+
+      <!-- 3-Card Claud Composition -->
+      <div class="claud-trio">
+        <!-- CARD 1: REPORT LOST ITEMS (Lavender) -->
+        <article class="claud-card claud-card--lavender">
+          <span class="claud-badge">#1</span>
+          <div class="claud-card-body">
+            <h2>Lost Something?</h2>
+            <p>Report your missing belongings and let AI help you find them.</p>
+          </div>
+          <div class="claud-doodle-row">
+            <!-- Cloud character + backpack doodle -->
+            <svg viewBox="0 0 180 95" width="160" height="84" aria-hidden="true">
+              <!-- Backpack -->
+              <rect x="116" y="28" width="42" height="50" rx="12" fill="#FFE66D" stroke="#17131F" stroke-width="3"/>
+              <path d="M126 28 C126 16 148 16 148 28" fill="none" stroke="#17131F" stroke-width="3"/>
+              <rect x="124" y="48" width="26" height="18" rx="5" fill="#FFFFFF" stroke="#17131F" stroke-width="2.5"/>
+              <!-- Cute cloud searcher -->
+              <path d="M24 72 C10 72 6 58 14 48 C10 34 26 24 40 30 C50 20 72 22 80 34 C94 34 100 48 92 60 C94 72 80 78 68 74 C56 80 36 78 24 72 Z" fill="#FFFFFF" stroke="#17131F" stroke-width="3"/>
+              <circle cx="44" cy="48" r="3" fill="#17131F"/>
+              <circle cx="62" cy="48" r="3" fill="#17131F"/>
+              <path d="M48 56 Q53 60 58 56" fill="none" stroke="#17131F" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Magnifying glass -->
+              <circle cx="88" cy="54" r="11" fill="#D8ECFF" stroke="#17131F" stroke-width="2.5"/>
+              <line x1="96" y1="62" x2="108" y2="74" stroke="#17131F" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <a class="btn btn-primary btn-sm" href="report-lost.html">Report Lost</a>
+          </div>
+        </article>
+
+        <!-- CENTRAL YELLOW CTA CARD -->
+        <article class="claud-card claud-card--yellow-center">
+          <div class="hand-press-stage" aria-hidden="true">
+            <svg class="bouncing-hand" viewBox="0 0 120 120" width="110" height="110">
+              <!-- Cartoon arm & pointing hand -->
+              <path d="M44 2 L44 48 C34 48 28 58 34 68 C38 74 46 72 48 66 L50 86 C50 93 60 93 60 86 L60 66 C66 72 74 70 76 62 C82 66 90 62 88 52 L82 32 L82 2 Z" fill="#FFFFFF" stroke="#17131F" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M50 54 L50 66 M62 52 L62 66 M74 50 L74 60" stroke="#17131F" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="press-puck"></div>
+          </div>
+          <a class="claud-cta-pill" href="register.html">
+            <span>GET STARTED NOW</span>
+            <svg class="doodle-cursor-inline" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 2 L19 11 L12 13 L15 21 L12 22 L9 14 L4 18 Z" fill="#17131F" stroke="#FFFFFF" stroke-width="1.5"/>
+            </svg>
+          </a>
+          <p class="muted" style="margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 600;">Free • AI-Powered • Privacy-First</p>
+        </article>
+
+        <!-- CARD 2: REPORT FOUND ITEMS (Baby Pink / White) -->
+        <article class="claud-card claud-card--pink">
+          <span class="claud-badge">★</span>
+          <div class="claud-card-body">
+            <h2>Found Something?</h2>
+            <p>Help someone reunite with their lost belongings.</p>
+          </div>
+          <div class="claud-doodle-row">
+            <!-- Hand holding wallet doodle -->
+            <svg viewBox="0 0 180 95" width="160" height="84" aria-hidden="true">
+              <!-- Wallet -->
+              <rect x="22" y="24" width="64" height="44" rx="10" fill="#FFE66D" stroke="#17131F" stroke-width="3"/>
+              <rect x="64" y="38" width="24" height="16" rx="5" fill="#D9B8FF" stroke="#17131F" stroke-width="2.5"/>
+              <circle cx="72" cy="46" r="2.5" fill="#17131F"/>
+              <!-- Cloud buddy waving -->
+              <path d="M104 72 C92 72 88 58 96 48 C94 34 110 24 124 30 C134 20 156 22 162 36 C174 38 178 52 170 62 C172 74 158 78 146 74 C134 80 116 78 104 72 Z" fill="#FFFFFF" stroke="#17131F" stroke-width="3"/>
+              <rect x="122" y="42" width="11" height="7" rx="2" fill="#17131F"/>
+              <rect x="137" y="42" width="11" height="7" rx="2" fill="#17131F"/>
+              <line x1="133" y1="45" x2="137" y2="45" stroke="#17131F" stroke-width="2"/>
+              <path d="M128 57 Q135 62 142 57" fill="none" stroke="#17131F" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <a class="btn btn-secondary btn-sm" href="report-found.html">Report Found</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Search & Card 3: AI Smart Matching -->
+    <section class="claud-search-band" aria-label="Search public reports">
+      <article class="claud-card claud-card--white claud-search-card">
+        <div class="claud-search-intro">
+          <span class="claud-badge">AI</span>
+          <div>
+            <h2 style="margin: 0; font-size: 1.3rem;">Smart AI Matching</h2>
+            <p class="muted" style="margin: 0.2rem 0 0;">Our intelligent matching system identifies potential lost and found matches.</p>
+          </div>
+        </div>
+        <search>
+          <form id="landing-search-form" class="hero-search-form" action="matches.html" method="get">
+            <label for="landing-search-input" class="visually-hidden">Search item keywords</label>
+            <input id="landing-search-input" name="q" type="search" placeholder="Search lost or found items (e.g. backpack, keys, wallet)..." autocomplete="off">
+            <label for="hero-search-category" class="visually-hidden">Filter by category</label>
+            <select id="hero-search-category" name="category">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="wallet_id">Wallet or ID</option>
+              <option value="keys">Keys</option>
+              <option value="bag">Bag or Backpack</option>
+              <option value="jewelry">Jewelry or Watch</option>
+              <option value="documents">Documents</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search Items</button>
+          </form>
+        </search>
+      </article>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-block" aria-labelledby="how-heading">
+      <div class="section-heading">
+        <h2 id="how-heading">How FindIt.AI Works</h2>
+        <p class="muted">Four playful, privacy-first steps from report to safe recovery.</p>
+      </div>
+      <div class="grid">
+        <article class="glass-card interactive" style="background: #D8ECFF;">
+          <span class="badge">Step 1</span>
+          <h3 style="margin-block-start: 0.75rem;">Report in Seconds</h3>
+          <p class="soft">Log lost or found items with approximate campus zones and private clues kept out of public view.</p>
+        </article>
+        <article class="glass-card interactive" style="background: #D9B8FF;">
+          <span class="badge">Step 2</span>
+          <h3 style="margin-block-start: 0.75rem;">AI Smart Matching</h3>
+          <p class="soft">Semantic text, category, date, and approximate location matching surface likely pairs automatically.</p>
+        </article>
+        <article class="glass-card interactive" style="background: #FFE66D;">
+          <span class="badge">Step 3</span>
+          <h3 style="margin-block-start: 0.75rem;">Verify Ownership</h3>
+          <p class="soft">Claimants prove ownership with private evidence while FraudShield flags suspicious activity.</p>
+        </article>
+        <article class="glass-card interactive" style="background: #FFD9E7;">
+          <span class="badge">Step 4</span>
+          <h3 style="margin-block-start: 0.75rem;">Safe Recovery</h3>
+          <p class="soft">Schedule a public campus handoff and confirm recovery with dual-party verification.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- About & Privacy Section -->
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="glass-card row-between" style="background: #FFFFFF; gap: 1.5rem;">
+        <div>
+          <span class="badge" data-state="ok">Privacy-First</span>
+          <h2 id="about-heading" style="margin: 0.65rem 0 0.35rem;">Built for Safe Campus &amp; Community Recovery</h2>
+          <p class="soft" style="margin: 0; max-inline-size: 46rem;">
+            FindIt.AI never exposes private verification traits, exact room numbers, or personal contact details in public search. Images are stored privately and delivered via short-lived signed URLs.
+          </p>
+        </div>
+        <div class="actions-row">
+          <a class="btn btn-primary" href="register.html">Create Account</a>
+          <a class="btn btn-secondary" href="login.html">Sign In</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="backend-status-banner" class="status-banner" style="margin-block-start: 1.5rem;" role="status" aria-live="polite">
+      <span id="backend-status-text">Checking FastAPI backend connection...</span>
+      <button id="refresh-health-btn" class="btn btn-secondary btn-sm" type="button">Check Backend</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FindIt.AI — Lost something? Let AI find it. Verify it. Recover it.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="matches.html">Search Items</a>
+        <a href="verification.html">Verification</a>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Register</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

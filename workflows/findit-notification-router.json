@@ -1,0 +1,68 @@
+{
+  "name": "FindIt.AI Stage 7 Agentic Notification Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "findit-events",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "FindIt Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 340]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{$json.body.event_type}}",
+        "rules": {
+          "rules": [
+            { "value2": "lost_report_created", "output": 0 },
+            { "value2": "found_report_created", "output": 1 },
+            { "value2": "potential_match_found", "output": 2 },
+            { "value2": "claim_submitted", "output": 3 },
+            { "value2": "claim_info_requested", "output": 4 },
+            { "value2": "claim_decided", "output": 5 },
+            { "value2": "recovery_handoff_reminder", "output": 6 },
+            { "value2": "admin_security_alert", "output": 7 }
+          ]
+        }
+      },
+      "id": "event-router",
+      "name": "Route By Event Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [520, 340]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const crypto = require('crypto');\n// Configure headerAuth or verify X-FindIt-Signature against N8N_API_KEY in n8n Credentials.\nreturn items.map(item => ({\n  json: {\n    event_id: item.json.body?.event_id,\n    event_type: item.json.body?.event_type,\n    entity_id: item.json.body?.entity_id,\n    summary: item.json.body?.payload || {}\n  }\n}));"
+      },
+      "id": "audit-envelope",
+      "name": "Normalize Public Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [370, 340]
+    }
+  ],
+  "connections": {
+    "FindIt Webhook Trigger": {
+      "main": [[{ "node": "Normalize Public Payload", "type": "main", "index": 0 }]]
+    },
+    "Normalize Public Payload": {
+      "main": [[{ "node": "Route By Event Type", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Import into n8n, set Header Auth for X-N8N-API-Key matching N8N_API_KEY in backend .env, and connect outputs 0..7 to Email/Slack/Telegram nodes. Deduplicate using X-Idempotency-Key / event_id."
+  }
+}

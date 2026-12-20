@@ -1,0 +1,66 @@
+"""Pydantic models and shared response schemas."""
+
+from backend.models.auth import (
+    AdminRoleUpdateRequest,
+    AuthSessionResponse,
+    AuthUserSummary,
+    GenericMessageResponse,
+    GoogleSignInRequest,
+    LoginRequest,
+    PasswordResetRequest,
+    RegisterRequest,
+    VerifyEmailRequest,
+)
+from backend.models.common import ErrorDetail, ErrorResponse, HealthResponse, IntegrationStatus
+from backend.models.items import (
+    AdminDecisionRequest,
+    ClaimSubmitRequest,
+    ImageUploadResponse,
+    RecoveryResponseRequest,
+    VerificationAttemptRequest,
+)
+from backend.models.reports import (
+    FoundReportCreate,
+    FoundReportUpdate,
+    LostReportCreate,
+    LostReportUpdate,
+    PaginatedReportsResponse,
+    ReportCategory,
+    ReportResponse,
+    ReportSearchFilters,
+    ReportStatus,
+    ReportStatusUpdate,
+    ReportVisibility,
+)
+
+__all__ = [
+    "AdminDecisionRequest",
+    "AdminRoleUpdateRequest",
+    "AuthSessionResponse",
+    "AuthUserSummary",
+    "ClaimSubmitRequest",
+    "ErrorDetail",
+    "ErrorResponse",
+    "FoundReportCreate",
+    "FoundReportUpdate",
+    "GenericMessageResponse",
+    "GoogleSignInRequest",
+    "HealthResponse",
+    "ImageUploadResponse",
+    "IntegrationStatus",
+    "LoginRequest",
+    "LostReportCreate",
+    "LostReportUpdate",
+    "PaginatedReportsResponse",
+    "PasswordResetRequest",
+    "RecoveryResponseRequest",
+    "RegisterRequest",
+    "ReportCategory",
+    "ReportResponse",
+    "ReportSearchFilters",
+    "ReportStatus",
+    "ReportStatusUpdate",
+    "ReportVisibility",
+    "VerificationAttemptRequest",
+    "VerifyEmailRequest",
+]
